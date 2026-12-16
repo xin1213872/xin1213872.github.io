@@ -294,3 +294,23 @@ html[data-theme="dark"] .nk-sub-qr { background: rgba(255, 255, 255, .05); borde
 html[data-theme="dark"] .nk-sub-qr img { border-color: rgba(255, 255, 255, .85); }
 html[data-theme="dark"] .nk-sub-qr-text h3 { color: #ffb3d4 !important; }
 html[data-theme="dark"] .nk-sub-qr-text p { color: #c4b0cf; }
+
+/* 文章目录可独立滚动：长目录不再被裁掉，滚到尽头也不带动正文 */
+#kratos-widget-area #krw-toc .toc {
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 170, 206, .6) transparent;
+}
+#kratos-widget-area #krw-toc .toc::-webkit-scrollbar { width: 6px; }
+#kratos-widget-area #krw-toc .toc::-webkit-scrollbar-thumb { background: rgba(255, 170, 206, .6); border-radius: 3px; }
+#kratos-widget-area #krw-toc .toc::-webkit-scrollbar-track { background: transparent; }
+#kratos-widget-area #krw-toc .toc-item.show > .toc-child {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[data-theme="dark"] #kratos-widget-area #krw-toc .toc { scrollbar-color: rgba(255, 180, 220, .5) transparent; }
+html[data-theme="dark"] #kratos-widget-area #krw-toc .toc::-webkit-scrollbar-thumb { background: rgba(255, 180, 220, .5); }

@@ -143,3 +143,28 @@ html[data-theme="dark"] .nk-music-ctrl .nk-music-play { background: #e081ad !imp
 @media print {
   #nk-sakura, .nk-heart, #nk-music { display: none !important; }
 }
+
+/* 移动端也显示站点背景（主题默认只在宽度 >= 768px 才加载背景图） */
+@media (max-width: 767px) {
+  body.custom-background {
+    position: relative;
+    z-index: 0;
+  }
+  body.custom-background::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background-image: url("/images/background.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  html[data-theme="dark"] body.custom-background::before {
+    background-image: url("/images/background-dark.jpg");
+  }
+}

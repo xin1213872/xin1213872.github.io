@@ -31,6 +31,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://xin1213872.github.io/favicon.png">
   
+    <link rel="alternate" href="/atom.xml" title="Geluksster" type="application/atom+xml">
+  
   <!-- JSON-LD 结构化数据 -->
   
   
@@ -143,6 +145,18 @@
                                                 <i class="fa fa-fa fa-tags"></i>
                                             
                                             标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/about/">
+                                        
+                                            
+                                                <i class="fa fa-fa fa-user-o"></i>
+                                            
+                                            关于
                                         </a>
                                         
                                     </li>
@@ -451,6 +465,29 @@ Markdown 语法小抄下面这些是写博客最常用的符号，对照右边�
 
 
 <!-- 额外的追加注入项 -->
+
+  <link rel="stylesheet" href="/css/nk-extras.css">
+<div id="nk-music" aria-label="背景音乐播放器">
+  <div class="nk-music-panel" id="nk-music-panel">
+    <div class="nk-music-head">
+      <span class="nk-music-title" id="nk-music-title">Heartwarming</span>
+      <span class="nk-music-artist" id="nk-music-artist">Kevin MacLeod</span>
+    </div>
+    <div class="nk-music-ctrl">
+      <button type="button" id="nk-music-prev" aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+      <button type="button" id="nk-music-play" class="nk-music-play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" id="nk-music-next" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <input type="range" class="nk-music-progress" id="nk-music-progress" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+      <span class="nk-music-time" id="nk-music-time">0:00</span>
+    </div>
+    <a class="nk-music-credit" href="https://incompetech.com" target="_blank" rel="noopener">Music by Kevin MacLeod · CC BY 4.0</a>
+  </div>
+  <button type="button" class="nk-music-btn" id="nk-music-toggle" aria-label="打开音乐播放器" aria-expanded="false" title="背景音乐">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+  </button>
+</div>
+<script src="/js/nk-extras.js" defer></script>
+
 
 
     </body>

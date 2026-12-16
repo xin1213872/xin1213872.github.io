@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>Geluksster</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://xin1213872.github.io/</id>
+  <link href="https://xin1213872.github.io/" rel="alternate"/>
+  <link href="https://xin1213872.github.io/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, Geluksster</rights>
+  <subtitle>Recording my studies and life</subtitle>
+  <title>Geluksster</title>
+  <updated>2026-12-16T03:40:21.253Z</updated>
+  <entry>
+    <author>
+      <name>Geluksster</name>
+    </author>
+    <content>
+      <![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]>
+    </content>
+    <id>https://xin1213872.github.io/2026/12/15/hello-world/</id>
+    <link href="https://xin1213872.github.io/2026/12/15/hello-world/"/>
+    <published>2026-12-15T12:37:04.368Z</published>
+    <summary>
+      <![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a>]]>
+    </summary>
+    <title>Hello World</title>
+    <updated>2026-12-16T03:40:21.253Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>Geluksster</name>
+    </author>
+    <category term="学习记录" scheme="https://xin1213872.github.io/categories/%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/"/>
+    <category term="随笔" scheme="https://xin1213872.github.io/tags/%E9%9A%8F%E7%AC%94/"/>
+    <category term="C++" scheme="https://xin1213872.github.io/tags/C/"/>
+    <content>
+      <![CDATA[<h2 id="你好，这是我的博客-🎉"><a href="#你好，这是我的博客-🎉" class="headerlink" title="你好，这是我的博客 🎉"></a>你好，这是我的博客 🎉</h2><p>这是我用自己的电脑、通过 <strong>Hexo</strong> 搭建的第一篇博客。以后学习 C++ 的心得都会记录在这里。</p><h3 id="Markdown-语法小抄"><a href="#Markdown-语法小抄" class="headerlink" title="Markdown 语法小抄"></a>Markdown 语法小抄</h3><p>下面这些是写博客最常用的符号，对照右边的显示效果看：</p><ul><li><code>#</code> 加空格 &#x3D; 一级标题</li><li><code>##</code> 加空格 &#x3D; 二级标题</li><li><code>**文字**</code> &#x3D; <strong>加粗</strong></li><li><code>- 项目</code> &#x3D; 无序列表（就是我上面用的这种）</li><li><code>1. 项目</code> &#x3D; 有序列表</li></ul><ol><li>第一步：装工具</li><li>第二步：建项目</li><li>第三步：写文章</li></ol><h3 id="引用一句话"><a href="#引用一句话" class="headerlink" title="引用一句话"></a>引用一句话</h3><blockquote><p>学编程最好的方式，就是动手把代码敲一遍。</p></blockquote><h3 id="放一段-C-代码"><a href="#放一段-C-代码" class="headerlink" title="放一段 C++ 代码"></a>放一段 C++ 代码</h3><p>用三个反引号包起来，后面写上语言名 <code>cpp</code>，就会有语法高亮：</p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    cout &lt;&lt; <span class="string">&quot;Hello, 我的博客!&quot;</span> &lt;&lt; endl;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><h3 id="加个链接"><a href="#加个链接" class="headerlink" title="加个链接"></a>加个链接</h3><p>想看 Hexo 的官方文档，点这里：<a href="https://hexo.io/zh-cn/">Hexo 官网</a></p><hr><p>就这些，够用了。把这篇文章里的内容换成你自己的，就是你的博客了。</p>]]>
+    </content>
+    <id>https://xin1213872.github.io/2026/12/15/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/</id>
+    <link href="https://xin1213872.github.io/2026/12/15/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/"/>
+    <published>2026-12-15T12:05:11.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="你好，这是我的博客-🎉"><a href="#你好，这是我的博客-🎉" class="headerlink" title="你好，这是我的博客 🎉"></a>你好，这是我的博客 🎉</h2><p>这是我用自己的电脑、通过]]>
+    </summary>
+    <title>我的第一篇博客</title>
+    <updated>2026-12-16T03:40:20.530Z</updated>
+  </entry>
+</feed>

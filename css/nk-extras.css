@@ -158,14 +158,14 @@ html[data-theme="dark"] .nk-music-ctrl .nk-music-play { background: #e081ad !imp
     bottom: 0;
     left: 0;
     z-index: -1;
-    background-image: url("/images/background.jpg");
+    background-image: url("/images/background.webp");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     pointer-events: none;
   }
   html[data-theme="dark"] body.custom-background::before {
-    background-image: url("/images/background-dark.jpg");
+    background-image: url("/images/background-dark.webp");
   }
 }
 

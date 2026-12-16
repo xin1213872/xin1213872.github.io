@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xin1213872.github.io/sitemap.xml

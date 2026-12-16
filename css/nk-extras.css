@@ -199,3 +199,9 @@ html[data-theme="dark"] .nk-music-ctrl .nk-music-play { background: #e081ad !imp
     margin-top: 24px;
   }
 }
+
+/* 窄屏（≤991）侧栏恢复显示后：主题的 #main 是 flex 横排，改成上下排列，避免两列被挤窄 */
+@media (max-width: 991px) {
+  #kratos-blog-post .row { flex-direction: column; }
+  #kratos-widget-area { width: 100%; }
+}

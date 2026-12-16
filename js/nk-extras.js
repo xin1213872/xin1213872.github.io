@@ -227,9 +227,43 @@
   /* ---------- 4. 访问量统计（Vercount，兼容不蒜子的 vercount_value_* 占位） ---------- */
   (function initStats() {
     var SCRIPT_SRC = "https://events.vercount.one/js";
+    var QUERY_API = "https://events.vercount.one/api/v2/log";
     var lastRun = 0;
 
+    // 把卡片里的站内路径转成与地址栏一致的完整 URL（中文会自动编码）
+    function fullUrl(path) {
+      try { return new URL(path, window.location.origin).href; } catch (e) { return null; }
+    }
+
+    // 首页文章卡片：每张卡片带 data-nk-pv="文章路径"，用只读 GET 查询各自的阅读数（不会增加 PV）
+    function fillCardViews() {
+      if (!window.fetch || !window.URL) return;
+      var nodes = document.querySelectorAll("[data-nk-pv]");
+      if (!nodes.length) return;
+      var seen = {};
+      Array.prototype.forEach.call(nodes, function (el) {
+        var url = fullUrl(el.getAttribute("data-nk-pv") || "");
+        if (!url || seen[url]) return;
+        seen[url] = true;
+        fetch(QUERY_API + "?url=" + encodeURIComponent(url), { method: "GET" })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (!data || !data.data) return;
+            var pv = Number(data.data.page_pv);
+            if (!isFinite(pv)) return;
+            var all = document.querySelectorAll("[data-nk-pv]");
+            for (var i = 0; i < all.length; i++) {
+              if (fullUrl(all[i].getAttribute("data-nk-pv") || "") === url) {
+                all[i].textContent = String(pv);
+              }
+            }
+          })
+          .catch(function () {});
+      });
+    }
+
     function refresh() {
+      fillCardViews();
       // 页面没有任何统计占位就不加载
       if (!document.querySelector('[id^="vercount_value_"]')) return;
       var now = Date.now();

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://xin1213872.github.io/python/index.html</loc>
+    <loc>https://xin1213872.github.io/2026/12/16/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6python/</loc>
     
     <lastmod>2026-12-16</lastmod>
     
@@ -12,6 +12,24 @@
   
   <url>
     <loc>https://xin1213872.github.io/about/index.html</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xin1213872.github.io/2026/12/16/Python%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6/</loc>
+    
+    <lastmod>2026-12-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://xin1213872.github.io/python/index.html</loc>
     
     <lastmod>2026-12-16</lastmod>
     
@@ -96,6 +114,13 @@
   
   <url>
     <loc>https://xin1213872.github.io/tags/%E5%9B%BE%E8%AE%BA/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://xin1213872.github.io/tags/python-%E5%AD%A6%E4%B9%A0/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

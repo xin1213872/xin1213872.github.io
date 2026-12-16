@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <!-- 元数据 -->
+  <meta charset="utf-8">
+  
+    <link rel="icon" href="/favicon.png">
+  
+  
+  <title>从0开始学python | Geluksster</title>
+  <link rel="canonical" href="https://xin1213872.github.io/2026/12/16/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6python/">
+  <meta name="author" content="Geluksster" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="index,follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="format-detection" content="telphone=no, email=no" />
+  
+    <meta name="keywords" content="python 学习" />
+  
+  <meta name="description" content="1. 输入与输出输出：print()和c不一样的是末尾不用打 ‘ ; ’ 符号 默认用空格分隔多个内容，末尾自动换行： 12print(&quot;hello&quot;)print(&quot;年龄：&quot;, 18)  # 年龄： 18  用 sep 设置分隔符，end 设置结尾： 12print(1, 2, 3, sep&#x3D;&quot;,&quot;)  # 1,2,3print(&amp;quo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从0开始学python">
+<meta property="og:url" content="https://xin1213872.github.io/2026/12/16/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6python/index.html">
+<meta property="og:site_name" content="Geluksster">
+<meta property="og:description" content="1. 输入与输出输出：print()和c不一样的是末尾不用打 ‘ ; ’ 符号 默认用空格分隔多个内容，末尾自动换行： 12print(&quot;hello&quot;)print(&quot;年龄：&quot;, 18)  # 年龄： 18  用 sep 设置分隔符，end 设置结尾： 12print(1, 2, 3, sep&#x3D;&quot;,&quot;)  # 1,2,3print(&amp;quo">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xin1213872.github.io/favicon.png">
+<meta property="article:published_time" content="2026-12-16T12:50:23.000Z">
+<meta property="article:modified_time" content="2026-12-16T13:07:04.514Z">
+<meta property="article:author" content="Geluksster">
+<meta property="article:tag" content="python 学习">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://xin1213872.github.io/favicon.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Geluksster" type="application/atom+xml">
+  
+  <!-- JSON-LD 结构化数据 -->
+  
+  
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"从0开始学python","description":"1. 输入与输出","image":"https://xin1213872.github.io/img/nikki.jpg","author":{"@type":"Person","name":"Geluksster"},"publisher":{"@type":"Organization","name":"Geluksster","logo":{"@type":"ImageObject","url":"https://xin1213872.github.io/img/nikki.jpg"}},"datePublished":"2026-12-16T12:50:23.000Z","dateModified":"2026-12-16T13:07:04.514Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://xin1213872.github.io/2026/12/16/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6python/"}}
+    </script>
+  
+  <!-- 关键 CSS 预加载 -->
+  <link rel="preload" href="/css/kr-core.min.css" as="style" crossorigin>
+  <link rel="preload" href="/css/kr-theme/light.min.css" as="style" crossorigin>
+  <link rel="preload" href="/css/kr-theme/dark.min.css" as="style" crossorigin>
+  <!-- 样式表文件 -->
+  <link rel="stylesheet" id="kratos-css" href="/css/kr-core.min.css" media="all">
+  <link rel="stylesheet" id="theme-light-css" href="/css/kr-theme/light.min.css" media="all">
+  <link rel="stylesheet" id="theme-dark-css" href="/css/kr-theme/dark.min.css" media="(prefers-color-scheme: dark)">
+  
+    <link rel="stylesheet"  id="highlight-css" href="/css/highlight/highlight.js/night-eighties.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/css/highlight/highlight.js/night-eighties.min.css"></noscript>
+  
+  <script src="/js/kr-theme.min.js"></script>
+  <link rel="stylesheet"  id="fontawe-css" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css"></noscript>
+  
+    <link rel="stylesheet"  id="nprogress-css" href="/vendors/nprogress@0.2.0/nprogress.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/nprogress@0.2.0/nprogress.css"></noscript>
+  
+  
+    <link rel="stylesheet"  href="/vendors/viewerjs@1.11.6/dist/viewer.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/viewerjs@1.11.6/dist/viewer.min.css"></noscript>
+  
+  <!-- 预先加载的JS文件 -->
+  
+  <!-- 自定义站点横幅和背景 -->
+  <style>
+    
+      .kratos-cover.kratos-cover-2 {
+        background-image: url('/images/banner.webp');
+      }
+      html[data-theme="dark"] .kratos-cover.kratos-cover-2 {
+        background-image: url('/images/banner.webp');
+      }
+    
+    
+      @media(min-width:768px) {
+        body.custom-background {
+          background-image: url('/images/background.webp');
+        }
+        html[data-theme="dark"] body.custom-background {
+          background-image: url('/images/background-dark.webp');
+        }
+      }
+    
+    
+      .widget-kratos-about .photo-background {
+        background-image: url('/images/about.webp');
+      }
+      html[data-theme="dark"] .widget-kratos-about .photo-background {
+        background-image: url('/images/about.webp');
+      }
+    
+  </style>
+
+  <!-- 额外的追加注入项 -->
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+    <body class="custom-background">
+        <div id="kratos-wrapper">
+    <div id="kratos-page">
+        <div id="kratos-header">
+            <header id="kratos-desktop-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="nav-header">
+                        <nav id="kratos-menu-wrap">
+                            <ul id="kratos-primary-menu" class="sf-menu">
+                                
+                                    <li>
+                                        
+                                            <a href="/">
+                                        
+                                            
+                                                <i class="fa fa-home"></i>
+                                            
+                                            首页
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/archives/">
+                                        
+                                            
+                                                <i class="fa fa-archive"></i>
+                                            
+                                            归档
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/categories/">
+                                        
+                                            
+                                                <i class="fa fa-folder"></i>
+                                            
+                                            分类
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/tags/">
+                                        
+                                            
+                                                <i class="fa fa-tags"></i>
+                                            
+                                            标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/about/">
+                                        
+                                            
+                                                <i class="fa fa-user-o"></i>
+                                            
+                                            关于
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/friends/">
+                                        
+                                            
+                                                <i class="fa fa-link"></i>
+                                            
+                                            友链
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/subscribe/">
+                                        
+                                            
+                                                <i class="fa fa-rss"></i>
+                                            
+                                            订阅
+                                        </a>
+                                        
+                                    </li>
+                                
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+            <header id="kratos-mobile-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="color-logo"><a href="/">Geluksster</a></div>
+                    <div id="kratos-nav-toggle-wrapper" class="nav-toggle">
+                        <a id="kratos-nav-toggle" class="kratos-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="kratos-start kratos-hero-2">
+            <!-- <div class="kratos-overlay"></div> -->
+            <div class="kratos-cover kratos-cover-2 text-center">
+                <div class="desc desc2 animate-box">
+                    <a href="/">
+                        <h2>Geluksster</h2> <br />
+                        <span></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="kratos-blog-post">
+            <div class="container">
+                <div id="main" class="row">
+
+
+        
+
+            
+
+            <section class="kr-main-col col-md-8">
+
+        
+
+            <article itemscope itemtype="https://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="https://xin1213872.github.io/2026/12/16/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6python/">
+    <div class="kratos-hentry kratos-page-inner clearfix">
+        <header class="kratos-page-header">
+            
+                <h1 class="kratos-page-title text-center" itemprop="name headline">从0开始学python</h1>
+            
+            <ul class="kratos-page-meta text-center">
+                <li><time datetime="2026-12-16T12:50:23.000Z" itemprop="datePublished"><i class="fa fa-calendar"></i> 2026-12-16</time></li>
+                <li itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <i class="fa fa-user"></i> 作者 <span itemprop="name">Geluksster</span>
+                </li>
+                
+                    <li>
+                        <i class="fa fa-edit"></i> 
+                        
+                        
+                            ~4.21K
+                        
+                        字
+                    </li>
+                
+                
+                    <li>
+                        <i class="fa fa-eye"></i>
+                        <span id="vercount_value_page_pv">-</span> 次阅读
+                    </li>
+                
+                
+            </ul>
+        </header>
+        <div class="kratos-page-content kr-post">
+            
+            
+            
+                <div class="kratos-post-inner-toc toc-div-class" >
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E8%BE%93%E5%85%A5%E4%B8%8E%E8%BE%93%E5%87%BA"><span class="toc-number">1.</span> <span class="toc-text">1. 输入与输出</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%87%BA%EF%BC%9Aprint"><span class="toc-number">1.1.</span> <span class="toc-text">输出：print()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%85%A5%EF%BC%9Ainput"><span class="toc-number">1.2.</span> <span class="toc-text">输入：input()</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%8F%98%E9%87%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2"><span class="toc-number">2.</span> <span class="toc-text">2. 变量与类型转换</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%98%E9%87%8F"><span class="toc-number">2.1.</span> <span class="toc-text">变量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E7%B1%BB%E5%9E%8B"><span class="toc-number">2.2.</span> <span class="toc-text">常见类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E8%BD%AC%E6%8D%A2"><span class="toc-number">2.3.</span> <span class="toc-text">常用转换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B5%AE%E7%82%B9%E6%95%B0%E8%BD%AC%E6%95%B4%E6%95%B0"><span class="toc-number">2.4.</span> <span class="toc-text">浮点数转整数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AC%E6%8D%A2%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-number">2.5.</span> <span class="toc-text">转换注意事项</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%BF%90%E7%AE%97%E7%AC%A6"><span class="toc-number">3.</span> <span class="toc-text">3. 运算符</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%97%E6%9C%AF%E8%BF%90%E7%AE%97"><span class="toc-number">3.1.</span> <span class="toc-text">算术运算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AF%94%E8%BE%83%E4%B8%8E%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97"><span class="toc-number">3.2.</span> <span class="toc-text">比较与逻辑运算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E8%BF%90%E7%AE%97"><span class="toc-number">3.3.</span> <span class="toc-text">其他常用运算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E5%AE%9A%E4%B9%89%E6%96%B9%E5%BC%8F"><span class="toc-number">4.</span> <span class="toc-text">4. 字符串的定义方式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%95%E5%BC%95%E5%8F%B7%E5%92%8C%E5%8F%8C%E5%BC%95%E5%8F%B7"><span class="toc-number">4.1.</span> <span class="toc-text">单引号和双引号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%BC%95%E5%8F%B7"><span class="toc-number">4.2.</span> <span class="toc-text">三引号</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E8%BD%AC%E4%B9%89%E5%AD%97%E7%AC%A6"><span class="toc-number">5.</span> <span class="toc-text">5. 转义字符</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5"><span class="toc-number">6.</span> <span class="toc-text">6. 字符串拼接</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-%E6%8B%BC%E6%8E%A5"><span class="toc-number">6.1.</span> <span class="toc-text">用 + 拼接</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-f-string%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-number">6.2.</span> <span class="toc-text">用 f-string（推荐）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-join-%E6%8B%BC%E6%8E%A5%E5%A4%9A%E4%B8%AA%E5%AD%97%E7%AC%A6%E4%B8%B2"><span class="toc-number">6.3.</span> <span class="toc-text">用 join() 拼接多个字符串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%97%E5%8F%B7-%E4%B8%8D%E6%98%AF%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5"><span class="toc-number">6.4.</span> <span class="toc-text">逗号 , 不是字符串拼接</span></a></li></ol></li></ol>
+                </div>
+            
+            <hr />
+            <div itemprop="articleBody"><h2 id="1-输入与输出"><a href="#1-输入与输出" class="headerlink" title="1. 输入与输出"></a>1. 输入与输出</h2><h3 id="输出：print"><a href="#输出：print" class="headerlink" title="输出：print()"></a>输出：print()</h3><p>和c不一样的是末尾不用打 ‘ ; ’ 符号</p>
+<p>默认用空格分隔多个内容，末尾自动换行：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="string">&quot;hello&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;年龄：&quot;</span>, <span class="number">18</span>)  <span class="comment"># 年龄： 18</span></span><br></pre></td></tr></table></figure>
+
+<p>用 <code>sep</code> 设置分隔符，<code>end</code> 设置结尾：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, sep=<span class="string">&quot;,&quot;</span>)  <span class="comment"># 1,2,3</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;hello&quot;</span>, end=<span class="string">&quot;&quot;</span>)   <span class="comment"># 输出后不换行</span></span><br></pre></td></tr></table></figure>
+
+<p>格式化输出：推荐 f-string</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">name = <span class="string">&quot;小明&quot;</span></span><br><span class="line">age = <span class="number">18</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name&#125;</span>今年<span class="subst">&#123;age&#125;</span>岁&quot;</span>)</span><br><span class="line"></span><br><span class="line">pi = <span class="number">3.14159</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;pi:<span class="number">.2</span>f&#125;</span>&quot;</span>)  <span class="comment"># 3.14，保留两位小数，不改变原变量</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="输入：input"><a href="#输入：input" class="headerlink" title="输入：input()"></a>输入：input()</h3><p>读取一整行，返回字符串，去掉末尾换行符：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">name = <span class="built_in">input</span>(<span class="string">&quot;请输入姓名：&quot;</span>)</span><br><span class="line">age = <span class="built_in">int</span>(<span class="built_in">input</span>(<span class="string">&quot;请输入年龄：&quot;</span>))</span><br><span class="line">height = <span class="built_in">float</span>(<span class="built_in">input</span>(<span class="string">&quot;请输入身高：&quot;</span>))</span><br></pre></td></tr></table></figure>
+
+<p>一行输入多个值：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">a, b = <span class="built_in">input</span>().<span class="title function_ invoke__">split</span>()            <span class="comment"># 两个字符串</span></span><br><span class="line">a, b = <span class="built_in">map</span>(<span class="built_in">int</span>, <span class="built_in">input</span>().<span class="title function_ invoke__">split</span>())  <span class="comment"># 两个整数</span></span><br><span class="line">nums = <span class="built_in">list</span>(<span class="built_in">map</span>(<span class="built_in">int</span>, <span class="built_in">input</span>().<span class="title function_ invoke__">split</span>()))  <span class="comment"># 整数列表</span></span><br></pre></td></tr></table></figure>
+
+<p>例如输入 <code>10 20</code>，第二种写法得到整数 <code>a = 10</code>、<code>b = 20</code>。</p>
+<p><code>split()</code> 不带参数时按空白拆分；<code>a, b = ...</code> 要求拆出的值正好有两个。</p>
+<h2 id="2-变量与类型转换"><a href="#2-变量与类型转换" class="headerlink" title="2. 变量与类型转换"></a>2. 变量与类型转换</h2><h3 id="变量"><a href="#变量" class="headerlink" title="变量"></a>变量</h3><p>不需要像 C&#x2F;C++ 一样提前声明类型：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">x = <span class="number">10</span></span><br><span class="line">x = <span class="string">&quot;hello&quot;</span>  <span class="comment"># 可以重新赋值为其他类型</span></span><br><span class="line"></span><br><span class="line">a, b = <span class="number">10</span>, <span class="number">20</span></span><br><span class="line">a, b = b, a  <span class="comment"># 交换变量</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="常见类型"><a href="#常见类型" class="headerlink" title="常见类型"></a>常见类型</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>示例</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>int</td>
+<td><code>10</code></td>
+<td>整数，不固定为 32&#x2F;64 位</td>
+</tr>
+<tr>
+<td>float</td>
+<td><code>3.14</code></td>
+<td>浮点数，通常对应 C&#x2F;C++ 的 double</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><code>True</code>、<code>False</code></td>
+<td>布尔值，注意首字母大写</td>
+</tr>
+<tr>
+<td>str</td>
+<td><code>&quot;hello&quot;</code>、<code>&#39;A&#39;</code></td>
+<td>字符串，没有单独的 char 类型</td>
+</tr>
+<tr>
+<td>NoneType</td>
+<td><code>None</code></td>
+<td>表示没有值</td>
+</tr>
+<tr>
+<td>list</td>
+<td><code>[1, 2, 3]</code></td>
+<td>列表</td>
+</tr>
+<tr>
+<td>tuple</td>
+<td><code>(1, 2, 3)</code></td>
+<td>元组</td>
+</tr>
+<tr>
+<td>dict</td>
+<td><code>&#123;&quot;name&quot;: &quot;小明&quot;&#125;</code></td>
+<td>字典</td>
+</tr>
+<tr>
+<td>set</td>
+<td><code>&#123;1, 2, 3&#125;</code></td>
+<td>集合，元素不重复</td>
+</tr>
+</tbody></table>
+<p>查看和判断类型：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">type</span>(<span class="number">10</span>)              <span class="comment"># &lt;class &#x27;int&#x27;&gt;</span></span><br><span class="line"><span class="built_in">isinstance</span>(<span class="number">10</span>, <span class="built_in">int</span>)   <span class="comment"># True</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="常用转换"><a href="#常用转换" class="headerlink" title="常用转换"></a>常用转换</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">int</span>(<span class="string">&quot;123&quot;</span>)    <span class="comment"># 123</span></span><br><span class="line"><span class="built_in">float</span>(<span class="string">&quot;3.14&quot;</span>) <span class="comment"># 3.14</span></span><br><span class="line"><span class="built_in">str</span>(<span class="number">11</span>)       <span class="comment"># &quot;11&quot;</span></span><br><span class="line"><span class="built_in">bool</span>(<span class="number">0</span>)       <span class="comment"># False</span></span><br></pre></td></tr></table></figure>
+
+<p>之前问过的：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mun_str = <span class="built_in">str</span>(<span class="number">11</span>)</span><br></pre></td></tr></table></figure>
+
+<p>意思是：把整数 11 转成字符串 <code>&quot;11&quot;</code>，再赋给变量 <code>mun_str</code>。</p>
+<p>转换不会自动改变原变量，需要接收结果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">x = <span class="string">&quot;123&quot;</span></span><br><span class="line">y = <span class="built_in">int</span>(x)  <span class="comment"># x 仍是字符串，y 是整数</span></span><br><span class="line"></span><br><span class="line">x = <span class="built_in">int</span>(x)  <span class="comment"># 重新赋值后，x 才变成整数</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="浮点数转整数"><a href="#浮点数转整数" class="headerlink" title="浮点数转整数"></a>浮点数转整数</h3><p><code>int()</code> 向 0 截断，不是四舍五入：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">int</span>(<span class="number">3.9</span>)   <span class="comment"># 3</span></span><br><span class="line"><span class="built_in">int</span>(-<span class="number">3.9</span>)  <span class="comment"># -3</span></span><br></pre></td></tr></table></figure>
+
+<p><code>round()</code> 取最近整数，恰好一半时取偶数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">round</span>(<span class="number">3.9</span>) <span class="comment"># 4</span></span><br><span class="line"><span class="built_in">round</span>(<span class="number">2.5</span>) <span class="comment"># 2</span></span><br><span class="line"><span class="built_in">round</span>(<span class="number">3.5</span>) <span class="comment"># 4</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="转换注意事项"><a href="#转换注意事项" class="headerlink" title="转换注意事项"></a>转换注意事项</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">int</span>(<span class="string">&quot;3.14&quot;</span>)         <span class="comment"># 报错</span></span><br><span class="line"><span class="built_in">int</span>(<span class="built_in">float</span>(<span class="string">&quot;3.14&quot;</span>))  <span class="comment"># 3</span></span><br></pre></td></tr></table></figure>
+
+<p>0、None、空字符串、空容器等转为 False；非空字符串为 True：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">bool</span>(<span class="string">&quot;&quot;</span>)       <span class="comment"># False</span></span><br><span class="line"><span class="built_in">bool</span>(<span class="string">&quot;False&quot;</span>)  <span class="comment"># True</span></span><br><span class="line"><span class="built_in">bool</span>(<span class="string">&quot;0&quot;</span>)      <span class="comment"># True</span></span><br></pre></td></tr></table></figure>
+
+<p>类型提示不是强制类型声明，不会自动转换或限制赋值：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">age: <span class="built_in">int</span> = <span class="number">18</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="3-运算符"><a href="#3-运算符" class="headerlink" title="3. 运算符"></a>3. 运算符</h2><h3 id="算术运算"><a href="#算术运算" class="headerlink" title="算术运算"></a>算术运算</h3><p><code>+</code>、<code>-</code>、<code>*</code>、<code>%</code> 与 C&#x2F;C++ 类似，重点注意：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">5</span> / <span class="number">2</span>    <span class="comment"># 2.5，普通除法</span></span><br><span class="line"><span class="number">6</span> / <span class="number">2</span>    <span class="comment"># 3.0</span></span><br><span class="line"></span><br><span class="line"><span class="number">5</span> // <span class="number">2</span>   <span class="comment"># 2，向下取整</span></span><br><span class="line">-<span class="number">5</span> // <span class="number">2</span>  <span class="comment"># -3</span></span><br><span class="line"></span><br><span class="line"><span class="number">2</span> ** <span class="number">3</span>   <span class="comment"># 8，乘方</span></span><br></pre></td></tr></table></figure>
+
+<p>负数取余可能与 C&#x2F;C++ 不同：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">-<span class="number">5</span> % <span class="number">2</span>   <span class="comment"># 1</span></span><br></pre></td></tr></table></figure>
+
+<p>没有 <code>++</code>、<code>--</code>，使用：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">i += <span class="number">1</span></span><br><span class="line">i -= <span class="number">1</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="比较与逻辑运算"><a href="#比较与逻辑运算" class="headerlink" title="比较与逻辑运算"></a>比较与逻辑运算</h3><p>比较符号与 C&#x2F;C++ 类似：<code>==</code>、<code>!=</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code></p>
+<p>支持连续比较：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">0</span> &lt;= x &lt; <span class="number">10</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>&amp;&amp;</code> → <code>and</code></li>
+<li><code>||</code> → <code>or</code></li>
+<li><code>!</code> → <code>not</code></li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">x &gt; <span class="number">0</span> <span class="keyword">and</span> x &lt; <span class="number">10</span></span><br></pre></td></tr></table></figure>
+
+<p><code>and</code>、<code>or</code> 支持短路求值，并且不一定返回布尔值：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">0</span> <span class="keyword">or</span> <span class="number">10</span>   <span class="comment"># 10</span></span><br><span class="line"><span class="number">3</span> <span class="keyword">and</span> <span class="number">10</span>  <span class="comment"># 10</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="其他常用运算"><a href="#其他常用运算" class="headerlink" title="其他常用运算"></a>其他常用运算</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">2</span> <span class="keyword">in</span> [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]      <span class="comment"># True，判断是否包含</span></span><br><span class="line"><span class="number">4</span> <span class="keyword">not</span> <span class="keyword">in</span> [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]  <span class="comment"># True</span></span><br><span class="line"></span><br><span class="line">x <span class="keyword">is</span> <span class="literal">None</span>          <span class="comment"># 判断是否为 None</span></span><br><span class="line">a <span class="keyword">if</span> a &gt; b <span class="keyword">else</span> b  <span class="comment"># 对应 C/C++ 的 a &gt; b ? a : b</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>==</code>：比较值是否相等。</li>
+<li><code>is</code>：比较是否是同一个对象。</li>
+</ul>
+<p>位运算仍是 <code>&amp;</code>、<code>|</code>、<code>^</code>、<code>~</code>、<code>&lt;&lt;</code>、<code>&gt;&gt;</code>。注意 <code>^</code> 是异或，<code>**</code> 才是乘方。</p>
+<h2 id="4-字符串的定义方式"><a href="#4-字符串的定义方式" class="headerlink" title="4. 字符串的定义方式"></a>4. 字符串的定义方式</h2><h3 id="单引号和双引号"><a href="#单引号和双引号" class="headerlink" title="单引号和双引号"></a>单引号和双引号</h3><p>作用一样，都定义字符串：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">a = <span class="string">&#x27;hello&#x27;</span></span><br><span class="line">b = <span class="string">&quot;hello&quot;</span></span><br><span class="line">c = <span class="string">&#x27;A&#x27;</span>  <span class="comment"># 也是字符串，不是 char</span></span><br></pre></td></tr></table></figure>
+
+<p>交替使用，可以方便地包含引号：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a = <span class="string">&quot;I&#x27;m a student&quot;</span></span><br><span class="line">b = <span class="string">&#x27;他说：&quot;你好&quot;&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="三引号"><a href="#三引号" class="headerlink" title="三引号"></a>三引号</h3><p><code>&#39;&#39;&#39;...&#39;&#39;&#39;</code> 和 <code>&quot;&quot;&quot;...&quot;&quot;&quot;</code> 都可以定义多行字符串，保留换行和空格：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">text = <span class="string">&quot;&quot;&quot;第一行</span></span><br><span class="line"><span class="string">第二行</span></span><br><span class="line"><span class="string">第三行&quot;&quot;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>三引号也常用于文档字符串，但本质上是字符串，不是多行注释。</p>
+<h2 id="5-转义字符"><a href="#5-转义字符" class="headerlink" title="5. 转义字符"></a>5. 转义字符</h2><p>与 C&#x2F;C++ 类似，用 <code>\</code> 表示特殊字符：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>\n</code></td>
+<td>换行</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>制表符（Tab）</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>一个反斜杠</td>
+</tr>
+<tr>
+<td><code>\&#39;</code></td>
+<td>单引号</td>
+</tr>
+<tr>
+<td><code>\&quot;</code></td>
+<td>双引号</td>
+</tr>
+</tbody></table>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="string">&quot;hello\nworld&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;I\&#x27;m a student&#x27;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;C:\\Users\\Apple&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>原始字符串：<code>r&quot;...&quot;</code></p>
+<p>反斜杠通常按原样保留，适合写路径：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">path = <span class="string">r&quot;C:\Users\Apple&quot;</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">r&quot;hello\nworld&quot;</span>)  <span class="comment"># 原样输出，不换行</span></span><br></pre></td></tr></table></figure>
+
+<p>注意：原始字符串不能以奇数个连续反斜杠结尾，例如 <code>r&quot;C:\&quot;</code> 是错误写法。</p>
+<h2 id="6-字符串拼接"><a href="#6-字符串拼接" class="headerlink" title="6. 字符串拼接"></a>6. 字符串拼接</h2><h3 id="用-拼接"><a href="#用-拼接" class="headerlink" title="用 + 拼接"></a>用 + 拼接</h3><p>两边都必须是字符串：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">s = <span class="string">&quot;hello&quot;</span> + <span class="string">&quot; &quot;</span> + <span class="string">&quot;world&quot;</span></span><br><span class="line">s += <span class="string">&quot;!&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>字符串不能直接用 <code>+</code> 拼接整数，需要先转换：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># &quot;年龄：&quot; + 18  # TypeError</span></span><br><span class="line"></span><br><span class="line">s = <span class="string">&quot;年龄：&quot;</span> + <span class="built_in">str</span>(<span class="number">18</span>)</span><br></pre></td></tr></table></figure>
+
+<h3 id="用-f-string（推荐）"><a href="#用-f-string（推荐）" class="headerlink" title="用 f-string（推荐）"></a>用 f-string（推荐）</h3><p>可以直接放变量或表达式，不必手动转字符串：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">age = <span class="number">18</span></span><br><span class="line">s = <span class="string">f&quot;年龄：<span class="subst">&#123;age&#125;</span>&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="用-join-拼接多个字符串"><a href="#用-join-拼接多个字符串" class="headerlink" title="用 join() 拼接多个字符串"></a>用 join() 拼接多个字符串</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;-&quot;</span>.<span class="title function_ invoke__">join</span>([<span class="string">&quot;a&quot;</span>, <span class="string">&quot;b&quot;</span>, <span class="string">&quot;c&quot;</span>])  <span class="comment"># &quot;a-b-c&quot;</span></span><br><span class="line"><span class="string">&quot;&quot;</span>.<span class="title function_ invoke__">join</span>([<span class="string">&quot;a&quot;</span>, <span class="string">&quot;b&quot;</span>, <span class="string">&quot;c&quot;</span>])   <span class="comment"># &quot;abc&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="逗号-不是字符串拼接"><a href="#逗号-不是字符串拼接" class="headerlink" title="逗号 , 不是字符串拼接"></a>逗号 , 不是字符串拼接</h3><p>在 <code>print()</code> 中，逗号分隔输出项，可以混合输出字符串和数字：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="string">&quot;年龄：&quot;</span>, <span class="number">18</span>)              <span class="comment"># 年龄： 18</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;hello&quot;</span>, <span class="string">&quot;world&quot;</span>, sep=<span class="string">&quot;&quot;</span>)  <span class="comment"># helloworld</span></span><br></pre></td></tr></table></figure>
+
+<p>在赋值中，逗号会组成元组：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">s = <span class="string">&quot;hello&quot;</span>, <span class="string">&quot;world&quot;</span></span><br><span class="line"><span class="built_in">print</span>(s)  <span class="comment"># (&#x27;hello&#x27;, &#x27;world&#x27;)</span></span><br></pre></td></tr></table></figure>
+
+<p>记忆：<code>+</code> 生成拼接后的字符串；<code>print()</code> 中的 <code>,</code> 只是分隔输出项。</p>
+<p>目前就更新到这里啦</p>
+</div>
+        </div>
+        
+            <div class="kratos-copyright text-center clearfix">
+                <span itemprop="copyrightNotice">本作品采用 <a rel="license nofollow" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议</a> 进行许可，转载请注明作者与出处。</span>
+            </div>
+        
+        <footer class="kratos-entry-footer clearfix">
+            
+            
+            
+            <div class="footer-tag clearfix">
+                <div class="pull-left">
+                <i class="fa fa-tags"></i>
+                    <a class="tag-none-link" href="/tags/python-%E5%AD%A6%E4%B9%A0/" rel="tag">python 学习</a>
+                </div>
+                <div class="pull-date">
+                    <time datetime="2026-12-16T13:07:04.514Z" itemprop="dateModified">最后编辑：2026-12-16</time>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+        <nav class="navigation post-navigation clearfix" role="navigation">
+            
+            <div class="nav-previous clearfix">
+                <a title=" 图论与搜索：常用算法模板整理" href="/2026/12/16/图论与搜索常用模板整理/"><i class="fa fa-angle-left"></i> 上一篇</a>
+            </div>
+            
+            
+            <div class="nav-next clearfix">
+                <a title=" Python从0开始学" href="/2026/12/16/Python从0开始学/">下一篇 <i class="fa fa-angle-right"></i></a>
+            </div>
+            
+        </nav>
+    
+    
+        <div class="comment-post">
+            <div id="giscus-comments" class="kr-giscus-comments">
+  <script src="https://giscus.app/client.js"
+          data-repo="xin1213872/xin1213872.github.io"
+          data-repo-id="R_kgDOWUXXEA"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOWUXXEM4DNluv"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
+</div>
+
+        </div>
+    
+</article>
+
+        
+
+            </section>
+
+            
+                
+
+<section id="kratos-widget-area" class="col-md-4 hidden-xs hidden-sm">
+    <!-- 文章和页面根据splitter来分割，没有的话就从头开始设置为sticky -->
+    
+        <div class="sticky-area">
+    
+    
+                <aside id="krw-about" class="widget widget-kratos-about clearfix">
+    <div class="photo-background"></div>
+    <div class="photo-wrapper clearfix">
+        <div class="photo-wrapper-tip text-center">
+            <img class="about-photo" src="/img/nikki.jpg" alt="Geluksster" loading="lazy" decoding="auto" />
+        </div>
+    </div>
+    <div class="textwidget">
+        <p class="text-center">Recording my studies and life</p>
+    </div>
+    <div class="site-meta">
+        <a class="meta-item" href="/archives/">
+            <span class="title">
+                文章
+            </span>
+            <span class="count">
+                5
+            </span>
+        </a>
+        <a class="meta-item" href="/categories/">
+            <span class="title">
+                分类
+            </span>
+            <span class="count">
+                1
+            </span>
+        </a>
+        <a class="meta-item" href="/tags/">
+            <span class="title">
+                标签
+            </span>
+            <span class="count">
+                5
+            </span>
+        </a>
+    </div>
+</aside>
+            
+                    <aside id="krw-toc" class="widget widget-kratos-toc clearfix toc-div-class" >
+    <div class="photo-background"></div>
+    <h4 class="widget-title no-after">
+        <i class="fa fa-compass"></i>
+        文章目录
+        <span class="toc-progress-bar" role="progressbar" aria-label="阅读进度："></span>
+    </h4>
+    <div class="textwidget">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E8%BE%93%E5%85%A5%E4%B8%8E%E8%BE%93%E5%87%BA"><span class="toc-text">1. 输入与输出</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%87%BA%EF%BC%9Aprint"><span class="toc-text">输出：print()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%93%E5%85%A5%EF%BC%9Ainput"><span class="toc-text">输入：input()</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%8F%98%E9%87%8F%E4%B8%8E%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2"><span class="toc-text">2. 变量与类型转换</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%98%E9%87%8F"><span class="toc-text">变量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E7%B1%BB%E5%9E%8B"><span class="toc-text">常见类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E8%BD%AC%E6%8D%A2"><span class="toc-text">常用转换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B5%AE%E7%82%B9%E6%95%B0%E8%BD%AC%E6%95%B4%E6%95%B0"><span class="toc-text">浮点数转整数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AC%E6%8D%A2%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">转换注意事项</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%BF%90%E7%AE%97%E7%AC%A6"><span class="toc-text">3. 运算符</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%97%E6%9C%AF%E8%BF%90%E7%AE%97"><span class="toc-text">算术运算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AF%94%E8%BE%83%E4%B8%8E%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97"><span class="toc-text">比较与逻辑运算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E5%B8%B8%E7%94%A8%E8%BF%90%E7%AE%97"><span class="toc-text">其他常用运算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E5%AE%9A%E4%B9%89%E6%96%B9%E5%BC%8F"><span class="toc-text">4. 字符串的定义方式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%95%E5%BC%95%E5%8F%B7%E5%92%8C%E5%8F%8C%E5%BC%95%E5%8F%B7"><span class="toc-text">单引号和双引号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%E5%BC%95%E5%8F%B7"><span class="toc-text">三引号</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E8%BD%AC%E4%B9%89%E5%AD%97%E7%AC%A6"><span class="toc-text">5. 转义字符</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5"><span class="toc-text">6. 字符串拼接</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-%E6%8B%BC%E6%8E%A5"><span class="toc-text">用 + 拼接</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-f-string%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-text">用 f-string（推荐）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8-join-%E6%8B%BC%E6%8E%A5%E5%A4%9A%E4%B8%AA%E5%AD%97%E7%AC%A6%E4%B8%B2"><span class="toc-text">用 join() 拼接多个字符串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%97%E5%8F%B7-%E4%B8%8D%E6%98%AF%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5"><span class="toc-text">逗号 , 不是字符串拼接</span></a></li></ol></li></ol>
+    </div>
+</aside>
+                
+                
+  <aside id="krw-categories" class="widget widget-kratos-categories clearfix">
+    <h4 class="widget-title"><i class="fa fa-folder"></i>分类列表</h4>
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/">学习记录</a><span class="category-list-count">4</span></li></ul>
+  </aside>
+
+
+            
+                
+  <aside id="krw-tags" class="widget widget-kratos-tags clearfix">
+    <h4 class="widget-title"><i class="fa fa-tags"></i>标签聚合</h4>
+      <div class="tag-clouds">
+        <a href="/tags/C/" style="font-size: 0.8em;">C++</a> <a href="/tags/python-%E5%AD%A6%E4%B9%A0/" style="font-size: 0.6em;">python 学习</a> <a href="/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 0.6em;">图论</a> <a href="/tags/%E7%AE%97%E6%B3%95/" style="font-size: 0.6em;">算法</a> <a href="/tags/%E9%9A%8F%E7%AC%94/" style="font-size: 0.8em;">随笔</a>
+      </div>
+  </aside>
+
+            
+                
+  <aside id="krw-posts" class="widget widget-kratos-posts">
+  <h4 class="widget-title"><i class="fa fa-file"></i>最新文章</h4>
+  <div class="tab-content">
+      <ul class="list-group">
+        
+        
+          
+          
+            <a class="list-group-item" href="/2026/12/16/Python%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6/"><i class="fa fa-book"></i> Python从0开始学</a>
+            
+          
+        
+          
+          
+            <a class="list-group-item" href="/2026/12/16/%E4%BB%8E0%E5%BC%80%E5%A7%8B%E5%AD%A6python/"><i class="fa fa-book"></i> 从0开始学python</a>
+            
+          
+        
+          
+          
+            <a class="list-group-item" href="/2026/12/16/%E5%9B%BE%E8%AE%BA%E4%B8%8E%E6%90%9C%E7%B4%A2%E5%B8%B8%E7%94%A8%E6%A8%A1%E6%9D%BF%E6%95%B4%E7%90%86/"><i class="fa fa-book"></i> 图论与搜索：常用算法模板整理</a>
+            
+          
+        
+          
+          
+            <a class="list-group-item" href="/2026/12/15/hello-world/"><i class="fa fa-book"></i> Hello World</a>
+            
+          
+        
+          
+          
+            <a class="list-group-item" href="/2026/12/15/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/"><i class="fa fa-book"></i> 我的第一篇博客</a>
+            
+          
+        
+      </ul>
+  </div>
+  </aside>
+
+            
+    </div>
+</section>
+            
+
+        
+
+                </div>
+    </div>
+</div>
+
+<footer>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 footer-list text-center">
+                    <ul class="kratos-social-icons">
+                        
+                            <li>
+                                <a href="/atom.xml" title="RSS 订阅源">
+                                    <i class="fa fa-rss"></i>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="/subscribe/" title="订阅 / 关注本站">
+                                    <i class="fa fa-envelope-o"></i>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="https://github.com/xin1213872/xin1213872.github.io" target="_blank" rel="noopener" title="GitHub 仓库">
+                                    <i class="fa fa-github"></i>
+                                </a>
+                            </li>
+                        
+                    </ul>
+                    <ul class="kratos-copyright">
+                        <div>
+                            <li>&copy; 2026 Geluksster 版权所有.</li>
+                            <li>本站已运行<span id="kr-since">Loading...</span></li>
+                        </div>
+                        <div>
+                            <li>自豪地使用 <a href="https://github.com/Candinya/Kratos-Rebirth" target="_blank">Kratos:Rebirth</a> 主题</li>
+                            <li>站点由 Geluksster 用 <i class="fa fa-heart" style="color:#d43f57"></i> 搭建</li>
+                        </div>
+                        <!-- 额外的追加注入项 -->
+                        
+                            <div>
+                                
+                                    <li>总访问量 <span id="vercount_value_site_pv">-</span> 次 · 访客 <span id="vercount_value_site_uv">-</span> 人</li>
+                                
+                            </div>
+                        
+                            <div>
+                                
+                                    <li><a href="/subscribe/">订阅更新 <i class="fa fa-rss"></i></a></li>
+                                
+                            </div>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kr-tool text-center">
+            <div class="tool">
+                <!-- 额外的追加注入项 -->
+                
+                
+                    <div class="box search-box">
+                        <a href="/search">
+                            <span class="fa fa-search"></span>
+                        </a>
+                    </div>
+                
+                <div class="box theme-box" id="theme-toggle">
+                    <span class="fa fa-adjust"></span>
+                </div>
+            </div>
+            <div id="gotop-box" class="box gotop-box">
+                <span class="fa fa-chevron-up"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</div>
+
+
+
+
+
+<!-- 额外的追加注入项 -->
+
+
+        <script>
+    if (!window.kr) {
+        window.kr = {};
+    }
+    window.kr.notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));
+    window.kr.siteRoot = "/";
+</script>
+
+
+  <script defer src="/vendors/nprogress@0.2.0/nprogress.js"></script>
+
+
+
+  <script defer src="/vendors/viewerjs@1.11.6/dist/viewer.min.js"></script>
+
+
+<script defer src="/js/kr-core.min.js"></script>
+
+
+  <script defer src="/js/kr-pjax.min.js"></script>
+
+
+<!-- 额外的追加注入项 -->
+
+  <link rel="stylesheet" href="/css/nk-extras.css">
+<div id="nk-music" aria-label="背景音乐播放器">
+  <div class="nk-music-panel" id="nk-music-panel">
+    <div class="nk-music-head">
+      <span class="nk-music-title" id="nk-music-title">Heartwarming</span>
+      <span class="nk-music-artist" id="nk-music-artist">Kevin MacLeod</span>
+    </div>
+    <div class="nk-music-ctrl">
+      <button type="button" id="nk-music-prev" aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+      <button type="button" id="nk-music-play" class="nk-music-play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" id="nk-music-next" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <input type="range" class="nk-music-progress" id="nk-music-progress" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+      <span class="nk-music-time" id="nk-music-time">0:00</span>
+    </div>
+    <a class="nk-music-credit" href="https://incompetech.com" target="_blank" rel="noopener">Music by Kevin MacLeod · CC BY 4.0</a>
+  </div>
+  <button type="button" class="nk-music-btn" id="nk-music-toggle" aria-label="打开音乐播放器" aria-expanded="false" title="背景音乐">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+  </button>
+</div>
+<script src="/js/nk-extras.js" defer></script>
+
+
+
+    </body>
+</html>

@@ -295,22 +295,34 @@ html[data-theme="dark"] .nk-sub-qr img { border-color: rgba(255, 255, 255, .85);
 html[data-theme="dark"] .nk-sub-qr-text h3 { color: #ffb3d4 !important; }
 html[data-theme="dark"] .nk-sub-qr-text p { color: #c4b0cf; }
 
-/* 文章目录可独立滚动：长目录不再被裁掉，滚到尽头也不带动正文 */
+/* 文章目录：桌面端侧栏整体固定在视口内滚动，长目录不再被屏幕底部裁掉
+   主题原本把目录子项折叠、给目录限制高度 overflow:hidden 且侧栏整体 sticky，
+   目录一长就显示不全也滚不动 */
+@media (min-width: 992px) {
+  #kratos-widget-area > .sticky-area {
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 170, 206, .6) transparent;
+  }
+  #kratos-widget-area > .sticky-area::-webkit-scrollbar { width: 6px; }
+  #kratos-widget-area > .sticky-area::-webkit-scrollbar-thumb { background: rgba(255, 170, 206, .6); border-radius: 3px; }
+  #kratos-widget-area > .sticky-area::-webkit-scrollbar-track { background: transparent; }
+}
+/* 目录默认全部展开、高度跟随内容，不再折叠和裁切 */
 #kratos-widget-area #krw-toc .toc {
-  overflow-y: auto !important;
-  overflow-x: hidden;
-  padding-right: 6px;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 170, 206, .6) transparent;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-right: 0;
+  overscroll-behavior: auto;
 }
-#kratos-widget-area #krw-toc .toc::-webkit-scrollbar { width: 6px; }
-#kratos-widget-area #krw-toc .toc::-webkit-scrollbar-thumb { background: rgba(255, 170, 206, .6); border-radius: 3px; }
-#kratos-widget-area #krw-toc .toc::-webkit-scrollbar-track { background: transparent; }
-#kratos-widget-area #krw-toc .toc-item.show > .toc-child {
-  overflow-y: auto;
-  overscroll-behavior: contain;
+#kratos-widget-area #krw-toc .toc-item > .toc-child {
+  max-height: none !important;
+  overflow: visible !important;
 }
-html[data-theme="dark"] #kratos-widget-area #krw-toc .toc { scrollbar-color: rgba(255, 180, 220, .5) transparent; }
-html[data-theme="dark"] #kratos-widget-area #krw-toc .toc::-webkit-scrollbar-thumb { background: rgba(255, 180, 220, .5); }
+@media (min-width: 992px) {
+  html[data-theme="dark"] #kratos-widget-area > .sticky-area { scrollbar-color: rgba(255, 180, 220, .5) transparent; }
+  html[data-theme="dark"] #kratos-widget-area > .sticky-area::-webkit-scrollbar-thumb { background: rgba(255, 180, 220, .5); }
+}

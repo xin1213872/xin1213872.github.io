@@ -168,3 +168,34 @@ html[data-theme="dark"] .nk-music-ctrl .nk-music-play { background: #e081ad !imp
     background-image: url("/images/background-dark.jpg");
   }
 }
+
+/* 手机端：恢复顶部大横幅（比耶暖暖）和侧边栏（头像 / 樱花小横幅 / 简介等）
+   主题默认在窄屏把横幅 display:none，并给侧边栏加了 hidden-xs / hidden-sm 隐藏 */
+@media (max-width: 767px) {
+  .kratos-start.kratos-hero-2 { height: auto !important; }
+  .kratos-cover.kratos-cover-2.text-center {
+    display: block !important;
+    height: clamp(130px, 38vw, 190px);
+    padding: 0 !important;
+    background-size: cover;
+    background-position: 25% center;
+  }
+  .kratos-cover.kratos-cover-2 .desc { top: 50%; margin-top: -22px; }
+  .kratos-cover.kratos-cover-2 .desc h2 { font-size: 26px; margin-bottom: 0; }
+  .kratos-cover.kratos-cover-2 .desc br,
+  .kratos-cover.kratos-cover-2 .desc span { display: none; }
+
+  /* 侧边栏恢复显示（文章列表下方） */
+  #kratos-widget-area.hidden-xs {
+    display: block !important;
+    margin-top: 24px;
+  }
+}
+
+/* 平板（768–991）也恢复侧边栏，主题默认 hidden-sm 会隐藏它 */
+@media (min-width: 768px) and (max-width: 991px) {
+  #kratos-widget-area.hidden-sm {
+    display: block !important;
+    margin-top: 24px;
+  }
+}

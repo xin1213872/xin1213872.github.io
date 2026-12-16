@@ -205,3 +205,92 @@ html[data-theme="dark"] .nk-music-ctrl .nk-music-play { background: #e081ad !imp
   #kratos-blog-post .row { flex-direction: column; }
   #kratos-widget-area { width: 100%; }
 }
+
+/* ===== 订阅 / 关注页 ===== */
+.nk-sub { line-height: 1.85; }
+.nk-sub-tip { text-align: center; color: #a68ea2; font-size: 14px; margin: 0 0 20px; }
+.nk-sub-tip strong { color: #c96a97; }
+.nk-sub-card {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 18px; margin-bottom: 14px; border-radius: 14px;
+  border: 1px solid rgba(255, 170, 206, .42);
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 2px 8px rgba(233, 140, 183, .08);
+}
+.nk-sub-ico {
+  flex: none; width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; font-weight: 700;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
+}
+.nk-sub-body { flex: 1; min-width: 0; }
+.nk-sub-body h3 {
+  margin: 0 0 6px !important; padding: 0 !important; border: 0 !important;
+  font-size: 16px !important; color: #c96a97 !important; line-height: 1.6;
+}
+.nk-sub-body p { margin: 0 0 10px; font-size: 13.5px; color: #8f7990; }
+.nk-sub-body strong { color: #6b4a63; }
+.nk-sub-body code, .nk-sub-url code {
+  background: rgba(255, 240, 247, .9); color: #b0568a;
+  padding: 2px 6px; border-radius: 5px; font-size: 12.5px; word-break: break-all;
+}
+.nk-sub-url {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(255, 240, 247, .7); border: 1px dashed rgba(255, 170, 206, .55);
+  border-radius: 10px; padding: 8px 10px; margin-bottom: 12px;
+}
+.nk-sub-url code { flex: 1; background: none; padding: 0; }
+.nk-sub-copy {
+  flex: none; cursor: pointer; border: 0; border-radius: 8px;
+  background: linear-gradient(135deg, #ff9dc6, #c9a2f5); color: #fff;
+  font-size: 12.5px; padding: 5px 12px; transition: opacity .2s ease;
+}
+.nk-sub-copy:hover { opacity: .85; }
+.nk-sub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.nk-sub-btn {
+  display: inline-block; padding: 6px 14px; border-radius: 9px; font-size: 13px;
+  text-decoration: none !important; color: #fff !important;
+  background: linear-gradient(135deg, #ff9dc6, #c9a2f5);
+  box-shadow: 0 2px 8px rgba(233, 140, 183, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.nk-sub-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(233, 140, 183, .4); }
+.nk-sub-btn.ghost {
+  background: rgba(255, 255, 255, .75); color: #b0568a !important;
+  border: 1px solid rgba(255, 170, 206, .6); box-shadow: none;
+}
+.nk-sub-note { font-size: 12.5px !important; color: #a4879f !important; margin: 4px 0 0 !important; }
+.nk-sub-qr {
+  display: flex; align-items: center; gap: 20px; margin-top: 22px;
+  padding: 16px 18px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 228, 241, .8), rgba(227, 226, 255, .8));
+  border: 1px solid rgba(255, 170, 206, .45);
+}
+.nk-sub-qr img {
+  flex: none; width: 150px; border-radius: 12px;
+  border: 4px solid #fff; box-shadow: 0 4px 14px rgba(180, 120, 170, .2);
+}
+.nk-sub-qr-text h3 { margin: 0 0 4px !important; padding: 0 !important; border: 0 !important; font-size: 16px !important; color: #6d4a86 !important; }
+.nk-sub-qr-text p { margin: 0; font-size: 13.5px; color: #8f7990; }
+@media (max-width: 575px) {
+  .nk-sub-card { flex-direction: column; }
+  .nk-sub-qr { flex-direction: column; text-align: center; }
+}
+#footer .kratos-copyright a[href="/subscribe/"] { color: #e57aa7; }
+
+/* 订阅页暗色适配 */
+html[data-theme="dark"] .nk-sub-tip { color: #bda8c6; }
+html[data-theme="dark"] .nk-sub-card { background: rgba(255, 255, 255, .06); border-color: rgba(255, 180, 220, .28); box-shadow: none; }
+html[data-theme="dark"] .nk-sub-body h3 { color: #ffb3d4 !important; }
+html[data-theme="dark"] .nk-sub-body p { color: #c4b0cf; }
+html[data-theme="dark"] .nk-sub-body strong,
+html[data-theme="dark"] .nk-sub-body code,
+html[data-theme="dark"] .nk-sub-url code { color: #f3dce9; }
+html[data-theme="dark"] .nk-sub-body code { background: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .nk-sub-url { background: rgba(255, 255, 255, .05); border-color: rgba(255, 180, 220, .35); }
+html[data-theme="dark"] .nk-sub-btn.ghost { background: rgba(255, 255, 255, .06); color: #f3dce9 !important; border-color: rgba(255, 180, 220, .45); }
+html[data-theme="dark"] .nk-sub-note { color: #bda8c6 !important; }
+html[data-theme="dark"] .nk-sub-qr { background: rgba(255, 255, 255, .05); border-color: rgba(255, 180, 220, .35); }
+html[data-theme="dark"] .nk-sub-qr img { border-color: rgba(255, 255, 255, .85); }
+html[data-theme="dark"] .nk-sub-qr-text h3 { color: #ffb3d4 !important; }
+html[data-theme="dark"] .nk-sub-qr-text p { color: #c4b0cf; }

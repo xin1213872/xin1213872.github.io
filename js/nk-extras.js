@@ -1,4 +1,4 @@
-/* ===== 暖暖小站扩展脚本：樱花飘落 / 点击爱心 / 迷你音乐播放器 ===== */
+/* ===== 暖暖小站扩展脚本：樱花飘落 / 点击爱心 / 迷你音乐播放器 / 访问量统计 ===== */
 (function () {
   "use strict";
 
@@ -222,5 +222,44 @@
     window.addEventListener("pointerup", function () { seeking = false; });
 
     load(0, false);
+  })();
+
+  /* ---------- 4. 访问量统计（Vercount，兼容不蒜子的 vercount_value_* 占位） ---------- */
+  (function initStats() {
+    var SCRIPT_SRC = "https://events.vercount.one/js";
+    var lastRun = 0;
+
+    function refresh() {
+      // 页面没有任何统计占位就不加载
+      if (!document.querySelector('[id^="vercount_value_"]')) return;
+      var now = Date.now();
+      if (now - lastRun < 350) return;
+      lastRun = now;
+
+      // 移除上一次的脚本再重新插入，让计数器在 PJAX 切页后重新取数
+      var old = document.getElementById("nk-stats-loader");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+
+      var s = document.createElement("script");
+      s.id = "nk-stats-loader";
+      s.src = SCRIPT_SRC;
+      s.async = true;
+      s.onerror = function () {
+        // 统计服务不可用时保持占位符 "-"，不影响页面
+        if (s.parentNode) s.parentNode.removeChild(s);
+      };
+      document.head.appendChild(s);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", refresh, { once: true });
+    } else {
+      refresh();
+    }
+
+    // 主题用 PJAX 做无刷新切换，切页后 #main 里是新内容，需要重新统计一次
+    window.addEventListener("pjax:complete", function () {
+      setTimeout(refresh, 40);
+    });
   })();
 })();

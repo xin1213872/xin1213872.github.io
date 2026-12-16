@@ -1,4 +1,56 @@
-/* ===== 暖暖小站扩展样式：关于页 / 相册 / 樱花与爱心 / 迷你音乐播放器 ===== */
+/* ===== 暖暖小站扩展样式：关于页 / 友链页 / 樱花与爱心 / 迷你音乐播放器 ===== */
+
+/* 友链页 */
+.nk-friends { line-height: 1.8; }
+.nk-friends-tip { text-align: center; color: #a68ea2; margin: 0 0 18px; font-size: 14px; }
+.nk-friend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nk-friend {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border-radius: 12px; border: 1px solid rgba(255, 170, 206, .42);
+  background: rgba(255, 255, 255, .72);
+  text-decoration: none !important; color: inherit !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 2px 8px rgba(233, 140, 183, .08);
+}
+.nk-friend:hover {
+  transform: translateY(-2px); border-color: #ffa9cc;
+  box-shadow: 0 6px 18px rgba(233, 140, 183, .22);
+}
+.nk-friend-avatar {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0;
+  background: linear-gradient(135deg, #ffb3d4, #c9b2ff);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
+}
+.nk-friend-info { display: flex; flex-direction: column; min-width: 0; }
+.nk-friend-name { font-size: 15px; font-weight: 600; color: #5b4558; display: flex; align-items: center; gap: 6px; }
+.nk-friend-name i { font-size: 11px; color: #d9a3c0; }
+.nk-friend-desc { font-size: 12.5px; color: #9c8498; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nk-friend-apply {
+  margin-top: 22px; padding: 14px 16px; border-radius: 12px;
+  background: rgba(255, 240, 247, .7); border: 1px dashed rgba(255, 170, 206, .55);
+}
+.nk-friend-apply h3 {
+  margin: 0 0 4px !important; padding: 0 !important; border: 0 !important;
+  font-size: 15px !important; color: #c96a97 !important; line-height: 1.6;
+}
+.nk-friend-apply p { margin: 0; font-size: 13.5px; color: #8f7990; }
+.nk-friend-apply a { color: #e57aa7; }
+@media (max-width: 575px) { .nk-friend-grid { grid-template-columns: 1fr; } }
+
+/* 页脚访问量数字 */
+#footer .kratos-copyright span[id^="vercount_"] { font-weight: 600; color: #e57aa7; }
+
+html[data-theme="dark"] .nk-friends-tip { color: #bda8c6; }
+html[data-theme="dark"] .nk-friend { background: rgba(255, 255, 255, .06); border-color: rgba(255, 180, 220, .28); box-shadow: none; }
+html[data-theme="dark"] .nk-friend:hover { border-color: rgba(255, 180, 220, .6); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .nk-friend-name { color: #f3dce9; }
+html[data-theme="dark"] .nk-friend-desc { color: #bda8c6; }
+html[data-theme="dark"] .nk-friend-apply { background: rgba(255, 255, 255, .05); border-color: rgba(255, 180, 220, .35); }
+html[data-theme="dark"] .nk-friend-apply h3 { color: #ffb3d4 !important; }
+html[data-theme="dark"] .nk-friend-apply p { color: #c4b0cf; }
+html[data-theme="dark"] #footer .kratos-copyright span[id^="vercount_"] { color: #ffb3d4; }
 
 /* 关于页 */
 .nk-about { line-height: 1.9; }

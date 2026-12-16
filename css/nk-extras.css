@@ -326,3 +326,19 @@ html[data-theme="dark"] .nk-sub-qr-text p { color: #c4b0cf; }
   html[data-theme="dark"] #kratos-widget-area > .sticky-area { scrollbar-color: rgba(255, 180, 220, .5) transparent; }
   html[data-theme="dark"] #kratos-widget-area > .sticky-area::-webkit-scrollbar-thumb { background: rgba(255, 180, 220, .5); }
 }
+
+/* 自定义鼠标指针：B 款「粉色箭头 + 小爱心」，仅桌面端生效 */
+@media (hover: hover) and (pointer: fine) {
+  body, body * {
+    cursor: url("/cursors/cursor.png") 2 2, auto !important;
+  }
+  a, a *, button, button *, [role="button"], [onclick], label, summary, select,
+  input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"],
+  input[type="submit"], input[type="button"], input[type="reset"] {
+    cursor: url("/cursors/cursor.png") 2 2, pointer !important;
+  }
+  input[type="text"], input[type="search"], input[type="email"], input[type="url"],
+  input[type="password"], input[type="number"], textarea, [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
